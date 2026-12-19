@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://ykudm8uv6ak2" path="res://Assets/Others/Menu_Assets/CoinBg.png" id="23_icdc0"]
 [ext_resource type="Texture2D" uid="uid://px1lxdelyre3" path="res://Assets/Others/HUD_Assets/BunnyCoin.png" id="24_wp1ww"]
 [ext_resource type="Texture2D" uid="uid://btpudkmqlku1g" path="res://Assets/Others/Menu_Assets/Shop/Shop2/LilStar.png" id="25_v5aq7"]
+[ext_resource type="Texture2D" uid="uid://d1cyl7hawuewa" path="res://Assets/Others/Menu_Assets/Shop/SpeechBubble.png" id="26_cufj4"]
 
 [sub_resource type="Animation" id="Animation_hgku6"]
 resource_name = "Idle"
@@ -379,6 +380,82 @@ _data = {
 &"new_animation": SubResource("Animation_fjfvl")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjfvl"]
+atlas = ExtResource("26_cufj4")
+region = Rect2(0, 0, 1136, 762)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onfnw"]
+atlas = ExtResource("26_cufj4")
+region = Rect2(1136, 0, 1136, 762)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ec71"]
+atlas = ExtResource("26_cufj4")
+region = Rect2(2272, 0, 1136, 762)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pef0"]
+atlas = ExtResource("26_cufj4")
+region = Rect2(0, 762, 1136, 762)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bad1w"]
+atlas = ExtResource("26_cufj4")
+region = Rect2(1136, 762, 1136, 762)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ef8f"]
+atlas = ExtResource("26_cufj4")
+region = Rect2(2272, 762, 1136, 762)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cufj4"]
+atlas = ExtResource("26_cufj4")
+region = Rect2(0, 1524, 1136, 762)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymhbj"]
+atlas = ExtResource("26_cufj4")
+region = Rect2(1136, 1524, 1136, 762)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yaiod"]
+atlas = ExtResource("26_cufj4")
+region = Rect2(2272, 762, 1136, 762)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_amx8r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjfvl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onfnw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ec71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pef0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bad1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ef8f")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cufj4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymhbj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yaiod")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 10.0
+}]
+
 [node name="Shop2Node" type="Node2D" unique_id=1018724071]
 script = ExtResource("1_v5aq7")
 
@@ -613,6 +690,13 @@ texture = ExtResource("25_v5aq7")
 
 [node name="SparkleAnim" type="AnimationPlayer" parent="Sparkle" unique_id=1498874718]
 libraries/ = SubResource("AnimationLibrary_onfnw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1397773253]
+position = Vector2(1172.0001, 170)
+scale = Vector2(0.6102154, 0.46259838)
+sprite_frames = SubResource("SpriteFrames_amx8r")
+animation = &"new_animation"
+frame_progress = 0.024260368
 
 [connection signal="pressed" from="PanelItemShop/ItemShop" to="." method="_on_item_shop_pressed"]
 [connection signal="pressed" from="ArrowSelectLeft" to="." method="Item_shop_anterior"]

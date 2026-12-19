@@ -3087,6 +3087,7 @@ libraries/ = SubResource("AnimationLibrary_l7o23")
 speed_scale = 1.2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1372942293]
+visible = false
 layout_mode = 0
 offset_left = -2056.0
 offset_top = -2.0
